@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit Price Comparator</title>
+<style>
+body{font-family:Arial;background:#eff6ff;padding:25px}
+main{max-width:550px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#2563eb;color:white;border:0;cursor:pointer}
+li{background:#dbeafe;padding:12px;margin:8px 0}
+.best{font-weight:bold;color:#15803d}
+</style>
+</head>
+<body>
+<main>
+<h1>Unit Price Comparator</h1>
+<input id="name" placeholder="Product name">
+<input id="price" type="number" min="0" step="any" placeholder="Total price">
+<input id="quantity" type="number" min="0" step="any" placeholder="Quantity">
+<button id="add">Add Product</button>
+<h3>Product Comparison</h3>
+<ul id="list"></ul>
+<p id="message"></p>
+</main>
+<script>
+const nameInput=document.getElementById("name");
+const price=document.getElementById("price");
+const quantity=document.getElementById("quantity");
+const list=document.getElementById("list");
+const message=document.getElementById("message");
+let products=[];
+
+function render(){
+list.innerHTML="";
+if(!products.length){
+message.textContent="Add products to compare their unit prices.";
+return;
+}
+const cheapest=Math.min(...products.map(p=>p.price/p.quantity));
+products.forEach((p,index)=>{
+const unit=p.price/p.quantity;
+const li=document.createElement("li");
+if(unit===cheapest)li.className="best";
+li.textContent=p.name+" — Total: "+p.price.toFixed(2)+
+" | Quantity: "+p.quantity+
+" | Unit Price: "+unit.toFixed(2)+
+(unit===cheapest?" — Best Value":"");
+const del=document.createElement("button");
+del.textContent="Remove";
+del.onclick=()=>{
+products.splice(index,1);
+render();
+};
+li.append(del);
+list.append(li);
+});
+message.textContent="Best value: "+
+products.find(p=>p.price/p.quantity===cheapest).name;
+}
+document.getElementById("add").onclick=()=>{
+const name=nameInput.value.trim();
+const p=Number(price.value);
+const q=Number(quantity.value);
+if(!name||price.value===""||quantity.value===""||
+!Number.isFinite(p)||!Number.isFinite(q)||p<0||q<=0){
+alert("Enter valid product details.");
+return;
+}
+products.push({name,price:p,quantity:q});
+nameInput.value="";
+price.value="";
+quantity.value="";
+render();
+};
+render();
+</script>
+</main>
+</body>
+</html>
