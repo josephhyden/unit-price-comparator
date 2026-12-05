@@ -12,3 +12,5 @@ A simple tool for comparing prices per unit.
 To help users make better purchasing decisions.
 ## Usage
 Compare the cost per unit of different products before making a purchase.
+## Project Goals
+Encourage informed purchasing through unit price comparisons.
