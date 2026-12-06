@@ -14,3 +14,6 @@ To help users make better purchasing decisions.
 Compare the cost per unit of different products before making a purchase.
 ## Project Goals
 Encourage informed purchasing through unit price comparisons.
+## Key Benefits
+- Convenient unit comparisons
+- Better price awareness
