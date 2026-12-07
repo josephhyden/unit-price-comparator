@@ -17,3 +17,5 @@ Encourage informed purchasing through unit price comparisons.
 ## Key Benefits
 - Convenient unit comparisons
 - Better price awareness
+## Future Improvements
+- Add additional quantity measurement options.
