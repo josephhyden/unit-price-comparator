@@ -19,3 +19,5 @@ Encourage informed purchasing through unit price comparisons.
 - Better price awareness
 ## Future Improvements
 - Add additional quantity measurement options.
+## Usage Tips
+Compare prices using equivalent product quantities.
