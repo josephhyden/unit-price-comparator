@@ -21,3 +21,5 @@ Encourage informed purchasing through unit price comparisons.
 - Add additional quantity measurement options.
 ## Usage Tips
 Compare prices using equivalent product quantities.
+## Maintenance Notes
+Check price calculations across different package sizes.
